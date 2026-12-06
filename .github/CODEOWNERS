@@ -1,10 +1,10 @@
 # Dueños del servicio
-*                       @mi-org/team-products
+*                       @cvch29/team-products
 
 # Pipeline, contenedor y despliegue: revisión obligatoria de DevSecOps
-/.github/               @mi-org/devsecops
-/Dockerfile             @mi-org/devsecops @mi-org/team-products
-/helm/                  @mi-org/devsecops @mi-org/team-products
-/renovate.json          @mi-org/devsecops
-/.trivyignore           @mi-org/devsecops
-/.zap/                  @mi-org/devsecops
+/.github/               @cvch29/devsecops
+/Dockerfile             @cvch29/devsecops @cvch29/team-products
+/helm/                  @cvch29/devsecops @cvch29/team-products
+/renovate.json          @cvch29/devsecops
+/.trivyignore           @cvch29/devsecops
+/.zap/                  @cvch29/devsecops

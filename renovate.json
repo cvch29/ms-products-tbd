@@ -10,7 +10,7 @@
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
-      "matchPackageNames": ["mi-org/platform-workflows", "mi-org/platform-actions"],
+      "matchPackageNames": ["cvch29/platform-workflows", "cvch29/platform-actions"],
       "pinDigests": false,
       "groupName": "platform pipeline"
     },
