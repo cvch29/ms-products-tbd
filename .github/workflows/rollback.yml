@@ -34,7 +34,7 @@ jobs:
       contents: read
       id-token: write
       actions: read
-    uses: cvch29/platform-workflows/.github/workflows/pipeline-ms-rollback.yml@v4.0.0
+    uses: cvch29/platform-workflows/.github/workflows/pipeline-ms-rollback.yml@main
     with:
       environment: ${{ inputs.environment }}
       target-version: ${{ inputs.target-version }}
