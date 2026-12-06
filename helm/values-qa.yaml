@@ -1,0 +1,17 @@
+# qa · ms-products-tbd: igual a prod en forma (pruebas de carga y caos con recursos representativos), canary medio.
+# Se combina sobre helm/values.yaml; las listas (rollout.steps) se reemplazan completas, no se mezclan.
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 384Mi
+  limits:
+    cpu: "1"
+    memory: 768Mi
+
+rollout:
+  steps:
+    - setWeight: 25
+    - pause: { duration: 1m }
+    - setWeight: 50
+    - pause: { duration: 1m }

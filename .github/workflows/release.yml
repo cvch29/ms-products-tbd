@@ -36,4 +36,4 @@ jobs:
       qa-base-url: ${{ vars.QA_BASE_URL }}
       chaos-probe-path: /api/v1/products
       promote-to-prod: true
-    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

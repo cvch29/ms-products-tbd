@@ -1,17 +1,21 @@
 name: pr
 
 # ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# Análisis del PR. Toda la lógica vive en platform-workflows/pipeline-pr.yml.
+# Verificación de código (tests, Sonar, CodeQL/SCA, gitleaks): en cada PR, cada noche sobre la rama por defecto
+# y a demanda (Actions -> pr -> Run workflow) sobre cualquier rama. Toda la lógica vive en platform-workflows/pipeline-pr.yml.
 on:
   pull_request:
     branches: [main, "release/**"]
     types: [opened, synchronize, reopened, edited, ready_for_review]
+  schedule:
+    - cron: "0 5 * * *" # nocturno 05:00 UTC, escalonado por repo
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pr-${{ github.event.pull_request.number }}
+  group: pr-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,4 +32,4 @@ jobs:
       stack: java
       branching-strategy: tbd
       openapi-path: api/openapi.yaml
-    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

@@ -31,4 +31,4 @@ jobs:
       test-suite: ms-products
       openapi-path: api/openapi.yaml
       api-path: products
-    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

@@ -1,0 +1,15 @@
+# dev · ms-products-tbd: arranque rápido y canary corto (feedback inmediato).
+# Se combina sobre helm/values.yaml; las listas (rollout.steps) se reemplazan completas, no se mezclan.
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 384Mi
+  limits:
+    cpu: "500m"
+    memory: 768Mi
+
+rollout:
+  steps:
+    - setWeight: 50
+    - pause: { duration: 30s }

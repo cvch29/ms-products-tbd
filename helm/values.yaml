@@ -1,19 +1,11 @@
-# Values del servicio · SOLO claves del contrato de la plataforma.
-# Chart: platform-charts/charts/microservice-base (valida este archivo con values.schema.json).
-# Lo específico de cada ambiente (image.tag, traffic.host, ajustes de recursos) vive en
-# platform-charts/envs/<dev|qa|prod>/ms-products/values.yaml y lo actualiza el pipeline.
+# Values BASE del servicio · SOLO claves del contrato de la plataforma (charts/microservice-base, values.schema.json).
+# Por ambiente: helm/values-<dev|qa|prod>.yaml (recursos y pasos del canary; obligatorios, los valida helm-validate).
+# Orden en Argo CD (el último gana): values.yaml → values-<env>.yaml → platform-charts/envs/<env>/ms-products-tbd/values.yaml
+# (GitOps, lo escribe el pipeline: image.tag, traffic.host y platform.*). Sin image.tag aquí.
 
 service:
   name: ms-products-tbd
   port: 8080 # coincide con EXPOSE del Dockerfile
-
-resources:
-  requests:
-    cpu: 250m
-    memory: 384Mi
-  limits:
-    cpu: "1"
-    memory: 768Mi
 
 health:
   liveness: /actuator/health/liveness
@@ -25,10 +17,3 @@ traffic:
 
 rollout:
   strategy: canary # canary | bluegreen
-  steps:
-    - setWeight: 10
-    - pause: { duration: 2m }
-    - setWeight: 30
-    - pause: { duration: 2m }
-    - setWeight: 60
-    - pause: { duration: 2m }

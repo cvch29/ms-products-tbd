@@ -1,0 +1,19 @@
+# prod · ms-products-tbd: capacidad real y canary escalonado con análisis (platform.analysis en GitOps).
+# Se combina sobre helm/values.yaml; las listas (rollout.steps) se reemplazan completas, no se mezclan.
+
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 768Mi
+
+rollout:
+  steps:
+    - setWeight: 10
+    - pause: { duration: 5m }
+    - setWeight: 30
+    - pause: { duration: 5m }
+    - setWeight: 60
+    - pause: { duration: 5m }

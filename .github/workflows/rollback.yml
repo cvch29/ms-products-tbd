@@ -34,6 +34,7 @@ jobs:
       contents: read
       id-token: write
       actions: read
+      pull-requests: read # job validation (shared-validation)
     uses: cvch29/platform-workflows/.github/workflows/pipeline-ms-rollback.yml@main
     with:
       environment: ${{ inputs.environment }}
@@ -41,4 +42,4 @@ jobs:
       reason: ${{ inputs.reason }}
       namespace: products
       test-suite: ms-products
-    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)
