@@ -1,0 +1,34 @@
+name: dev
+
+# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
+# DESARROLLO: al completar un PR feature/* -> main. Sin despliegue si solo cambió CI o documentación.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Dev
+    permissions:
+      contents: write
+      pull-requests: write
+      security-events: write
+      actions: read
+      id-token: write
+    uses: mi-org/platform-workflows/.github/workflows/pipeline-ms-dev.yml@v4.0.0
+    with:
+      stack: java
+      branching-strategy: tbd
+      namespace: products
+      test-suite: ms-products
+      openapi-path: api/openapi.yaml
+      api-path: products
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)

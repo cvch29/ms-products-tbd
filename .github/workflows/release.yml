@@ -1,0 +1,39 @@
+name: release
+
+# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
+# ESTABILIZACIÓN (TBD): release/X.Y.Z -> qa (rc + tag) -> gates -> tag final -> prod con aprobación.
+# Fixes: primero en main y cherry-pick a release/X.Y.Z. La rama no se fusiona de vuelta.
+on:
+  push:
+    branches: ["release/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.repository }}-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Release
+    permissions:
+      contents: write
+      pull-requests: write
+      security-events: write
+      actions: read
+      id-token: write
+    uses: mi-org/platform-workflows/.github/workflows/pipeline-ms-release.yml@v4.0.0
+    with:
+      stack: java
+      branching-strategy: tbd
+      namespace: products
+      test-suite: ms-products
+      openapi-path: api/openapi.yaml
+      api-path: products
+      k6-script: performance/ms-products/load-test.js
+      qa-base-url: ${{ vars.QA_BASE_URL }}
+      chaos-probe-path: /api/v1/products
+      promote-to-prod: true
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)

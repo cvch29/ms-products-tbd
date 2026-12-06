@@ -1,0 +1,44 @@
+name: rollback
+
+# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
+# ROLLBACK GitOps: solo a versiones ya desplegadas en el ambiente; prod con aprobación.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Ambiente a revertir."
+        type: choice
+        options: [dev, qa, prod]
+        required: true
+      target-version:
+        description: "Tag destino (vacío = versión anterior menor desplegada)."
+        type: string
+        required: false
+        default: ""
+      reason:
+        description: "Motivo (incidente / ticket)."
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rollback-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Rollback
+    permissions:
+      contents: read
+      id-token: write
+      actions: read
+    uses: mi-org/platform-workflows/.github/workflows/pipeline-ms-rollback.yml@v4.0.0
+    with:
+      environment: ${{ inputs.environment }}
+      target-version: ${{ inputs.target-version }}
+      reason: ${{ inputs.reason }}
+      namespace: products
+      test-suite: ms-products
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-config (decisión de plataforma)

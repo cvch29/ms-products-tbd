@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: Products API
+  version: 1.0.0
+  description: Catálogo de productos (servicio de referencia Java).
+  contact:
+    name: team-products
+    email: team-products@mi-dominio.com
+tags:
+  - name: products
+paths:
+  /api/v1/products:
+    get:
+      operationId: listProducts
+      tags: [products]
+      description: Lista los productos ordenados por SKU.
+      responses:
+        "200":
+          description: Productos
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Product" } }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      operationId: createProduct
+      tags: [products]
+      description: Crea un producto.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductRequest" }
+      responses:
+        "201":
+          description: Creado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+  /api/v1/products/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      operationId: getProduct
+      tags: [products]
+      description: Obtiene un producto.
+      responses:
+        "200":
+          description: Producto
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "404": { $ref: "#/components/responses/Problem" }
+    put:
+      operationId: updateProduct
+      tags: [products]
+      description: Actualiza un producto.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductRequest" }
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "404": { $ref: "#/components/responses/Problem" }
+    delete:
+      operationId: deleteProduct
+      tags: [products]
+      description: Elimina un producto.
+      responses:
+        "204": { description: Eliminado }
+        "404": { $ref: "#/components/responses/Problem" }
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, bearerFormat: JWT }
+  responses:
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties: { title: { type: string }, status: { type: integer }, detail: { type: string } }
+  schemas:
+    ProductRequest:
+      type: object
+      required: [sku, name, price, stock]
+      properties:
+        sku: { type: string, pattern: "^[A-Z0-9-]{3,20}$" }
+        name: { type: string, maxLength: 120 }
+        price: { type: number, minimum: 0.01 }
+        stock: { type: integer, minimum: 0, maximum: 1000000 }
+    Product:
+      allOf:
+        - $ref: "#/components/schemas/ProductRequest"
+        - type: object
+          properties:
+            id: { type: string, format: uuid }
+            updatedAt: { type: string, format: date-time }
+security:
+  - bearer: []

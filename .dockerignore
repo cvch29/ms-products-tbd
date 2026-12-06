@@ -1,0 +1,4 @@
+# Contexto mínimo: solo las capas de la app ya construida (allowlist).
+*
+!target/extracted/
+!target/extracted/**
