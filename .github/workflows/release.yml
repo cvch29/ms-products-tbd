@@ -1,7 +1,8 @@
 name: release
 
 # ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# ESTABILIZACIÓN (TBD): release/X.Y.Z -> qa (rc + tag) -> gates -> aprobación prod -> tag final (pre-release) -> prod -> Release publicado.
+# ESTABILIZACIÓN (TBD): release/X.Y.Z -> qa (rc + tag) -> gates -> aprobación de QA (environment release) -> tag vX.Y.Z (pre-release).
+# Producción: prod.yml (manual) con ese tag.
 # Corte de la rama y fixes: platform-selfservice (github-repo-release-cut y github-repo-cherry-pick; el fix va primero a main).
 # La rama no se fusiona de vuelta.
 on:
@@ -36,5 +37,4 @@ jobs:
       k6-script: performance/ms-products/load-test.js
       qa-base-url: ${{ vars.QA_BASE_URL }}
       chaos-probe-path: /api/v1/products
-      promote-to-prod: true
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

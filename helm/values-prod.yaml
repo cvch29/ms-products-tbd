@@ -17,3 +17,23 @@ rollout:
     - pause: { duration: 5m }
     - setWeight: 60
     - pause: { duration: 5m }
+
+# Variables de entorno NO sensibles del ambiente → ConfigMap ms-products-tbd-config. Cambiarlas despliega una revisión nueva (canary).
+config:
+  APP_ENV: prod
+  SPRING_PROFILES_ACTIVE: prod
+  LOGGING_LEVEL_ROOT: INFO
+
+# Secretos del Azure Key Vault de prod (platform.keyVault en GitOps). Solo el nombre del secreto, nunca el valor.
+# Agregar uno solo cuando ya exista en el Key Vault: si falta, el pod no arranca.
+secrets: []
+#  - env: DB_PASSWORD
+#    keyVaultSecret: ms-products-tbd-db-password
+
+# Exposición fuera del mesh (gateway de Istio o Ingress NGINX según traffic.provider). host = <nombre>.mi-dominio.internal
+ingress:
+  enabled: true
+  host: ms-products-tbd.mi-dominio.internal
+  paths:
+    - path: /
+      pathType: Prefix

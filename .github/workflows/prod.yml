@@ -1,0 +1,41 @@
+name: prod
+run-name: prod ${{ inputs.release-tag || github.ref_name }} # fleet-approve identifica la versión por este título
+
+# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
+# PRODUCCIÓN (TBD, manual): versión certificada por QA (tag vX.Y.Z creado por el sign-off de release.yml).
+#   Actions -> prod -> Run workflow: "Use workflow from" = tag vX.Y.Z (release-tag vacío) o rama main + release-tag.
+#   Valida: tag y Release (pre-release) creados por la App -> aprobación prod -> prod (mismo artefacto del rc) -> Release publicado.
+on:
+  workflow_dispatch:
+    inputs:
+      release-tag:
+        description: "Versión certificada por QA (vX.Y.Z). Vacío si ejecutas el workflow desde el tag."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prod-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    name: Prod
+    permissions:
+      contents: write
+      pull-requests: write
+      security-events: write
+      actions: read
+      id-token: write
+    uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-prod.yml@main
+    with:
+      stack: java
+      release-tag: ${{ inputs.release-tag }}
+      namespace: products
+      test-suite: ms-products
+      openapi-path: api/openapi.yaml
+      api-path: products
+    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

@@ -1,7 +1,7 @@
 # Values BASE del servicio · SOLO claves del contrato de la plataforma (charts/microservice-base, values.schema.json).
-# Por ambiente: helm/values-<dev|qa|prod>.yaml (recursos y pasos del canary; obligatorios, los valida helm-validate).
+# Por ambiente: helm/values-<dev|qa|prod>.yaml (recursos, pasos del canary, config, secrets e ingress; obligatorios, los valida helm-validate).
 # Orden en Argo CD (el último gana): values.yaml → values-<env>.yaml → platform-charts/envs/<env>/ms-products-tbd/values.yaml
-# (GitOps, lo escribe el pipeline: image.tag, traffic.host y platform.*). Sin image.tag aquí.
+# (GitOps: image.tag lo escribe el pipeline; platform.* es de DevSecOps). Sin image.tag aquí.
 
 service:
   name: ms-products-tbd

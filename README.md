@@ -8,7 +8,8 @@ Microservicio de referencia (catálogo de productos, Spring Boot 3.5, Java 17, M
 |---|---|---|---|
 | `pr.yml` | PR a `main` o `release/*` | Análisis: título, ramas, commits, secretos, linters de CI, Sonar, CodeQL, SCA, IaC, imagen | `workflow-backend-ms-aks-pr` |
 | `dev.yml` | push a `main` (PR `feature/*` completado) | CI + imagen `vX.Y.Z-dev.N` → **dev** + smoke + regresión | `workflow-backend-ms-aks-dev` |
-| `release.yml` | push a `release/X.Y.Z` (crear la rama o cherry-pick) | CI + `vX.Y.Z-rc.N` (tag) → **qa** + regresión, k6, chaos, DAST → tag `vX.Y.Z` (misma imagen) → **prod** con aprobación | `workflow-backend-ms-aks-release` (+ `workflow-backend-ms-aks-prod`) |
+| `release.yml` | push a `release/X.Y.Z` (crear la rama o cherry-pick) | CI + `vX.Y.Z-rc.N` (tag) → **qa** + regresión, k6, chaos, DAST → gates → **aprobación de QA** (environment `release`) → tag `vX.Y.Z` (misma imagen, Release pre-release) | `workflow-backend-ms-aks-release` |
+| `prod.yml` | **manual**, desde el tag `vX.Y.Z` o indicando `release-tag` | Valida la versión certificada → **prod** con aprobación → Release Latest | `workflow-backend-ms-aks-prod` |
 | `rollback.yml` | manual | Vuelve dev, qa o prod a una versión ya desplegada (prod con aprobación) | `workflow-backend-ms-aks-rollback` |
 
 ```mermaid
@@ -21,7 +22,7 @@ gitGraph
   commit id: "fix X"
   checkout release/1.2.0
   cherry-pick id: "fix X"
-  commit id: "rc.2 → qa → v1.2.0 → prod" tag: "v1.2.0"
+  commit id: "rc.2 → qa → sign-off QA → prod.yml" tag: "v1.2.0"
   checkout main
   commit id: "feat C"
 ```
@@ -29,17 +30,18 @@ gitGraph
 ## Cómo liberar
 
 1. En `main`, el CHANGELOG debe tener `## [1.2.0]` como primera versión (moviendo lo de `[Unreleased]`).
-2. `git switch -c release/1.2.0 && git push -u origin release/1.2.0`. `release.yml` despliega `rc.1` en qa, corre los gates y, si pasan, crea `v1.2.0` y espera la aprobación del environment `prod`.
-3. ¿Un bug en qa? Arréglalo **en main** (PR normal) y llévalo con PR `cherry-pick/...` → `release/1.2.0`: se genera `rc.2` y el ciclo se repite. El run anterior en espera de aprobación queda reemplazado.
-4. Tras liberar, la rama `release/1.2.0` se puede borrar; **no se fusiona de vuelta a main**.
-5. Rollback: Actions → rollback → ambiente (+ versión opcional) + motivo.
+2. `git switch -c release/1.2.0 && git push -u origin release/1.2.0`. `release.yml` despliega `rc.1` en qa, corre los gates y, si pasan, espera la **aprobación de QA** (environment `release`); al aprobar crea `v1.2.0` (Release en pre-release).
+3. ¿Un bug en qa antes del sign-off? Arréglalo **en main** (PR normal) y llévalo con PR `cherry-pick/...` → `release/1.2.0`: se genera `rc.2` y el ciclo se repite (el sign-off pendiente del rc anterior ya no se puede aprobar: solo se certifica el último rc). Después del sign-off, el arreglo sale como `1.2.1`.
+4. Actions → **prod** → Run workflow → "Use workflow from: Tags → `v1.2.0`" (o `main` con `release-tag: v1.2.0`) → aprobación del environment `prod` → canary → smoke → Release Latest.
+5. Tras liberar, la rama `release/1.2.0` se puede borrar; **no se fusiona de vuelta a main**.
+6. Rollback: Actions → rollback → ambiente (+ versión opcional) + motivo.
 
 ## Evaluación del modelo (TBD con ramas de release)
 
 **Lo que está bien**
 - Es un patrón reconocido de TBD ("branch for release"): `main` siempre integrable y desplegado continuamente a dev, y una rama de estabilización corta por versión que congela el alcance para qa y prod.
 - Construir una vez por rc y promover el mismo digest de qa a prod elimina el "funciona en qa pero no en prod".
-- Que qa → tag → prod viva en un solo run da trazabilidad completa (un run = un release), y la aprobación en prod mantiene el control humano.
+- Mismo modelo que GitFlow: QA certifica la versión (tag `vX.Y.Z`) y prod la despliega en un run aparte (`prod.yml`), con aprobaciones separadas de QA y de prod.
 
 **Riesgos y cómo quedan cubiertos**
 | Riesgo | Mitigación implementada |
@@ -47,8 +49,8 @@ gitGraph
 | Ramas de release que viven semanas y divergen de main | Solo admiten PRs `cherry-pick/*` o `fix/*` con título `fix:` (`pr-governance`); recomendación: < 1 semana |
 | Fix aplicado solo en release y perdido en main | Regla "fix primero en main, luego cherry-pick"; la rama nunca se fusiona de vuelta |
 | Rama `release/1.2.0` con CHANGELOG en otra versión | `version-resolve` exige que el nombre de la rama coincida con el CHANGELOG |
-| Aprobación de prod pendiente durante días | El run espera hasta 30 días; un nuevo rc lo reemplaza. Recomendación: SLA de aprobación y `wait timer` en el environment |
-| Tag final creado aunque prod no se apruebe | Opcional: agregar reviewers al environment `release` para aprobar antes del tag |
+| Sign-off de QA pendiente durante días | El run espera hasta 30 días; un nuevo rc lo reemplaza. Recomendación: SLA de aprobación de QA |
+| Versión certificada que nunca llega a prod | Queda en pre-release (Port muestra la versión real por ambiente); `rollback` solo considera versiones publicadas |
 
 **Recomendaciones**
 - Ramas `feature/*` de menos de 2 días y feature flags para lo incompleto: es lo que hace sostenible desplegar `main` en cada merge.
