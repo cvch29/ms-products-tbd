@@ -5,6 +5,8 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-09
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
