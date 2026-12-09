@@ -8,7 +8,7 @@
 #         docker build -t ms-products:local .
 #
 # Base distroless desde registro aprobado (mirror en ACR) y fijada por digest vía Renovate (docker:pinDigests).
-FROM gcr.io/distroless/java17-debian12:nonroot
+FROM gcr.io/distroless/java17-debian12:nonroot@sha256:06484c2a9dcc9070aeafbc0fe752cb9f73bc0cea5c311f6a516e9010061998ad
 
 WORKDIR /app
 

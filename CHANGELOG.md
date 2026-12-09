@@ -5,6 +5,9 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 
 ## [Unreleased]
 
+### Changed
+- Imagen base fijada por digest (`FROM ...:nonroot@sha256:...`): cada actualización llega como PR de Renovate y los parches de flota son trazables.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
