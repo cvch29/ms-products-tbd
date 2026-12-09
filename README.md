@@ -6,10 +6,10 @@ Microservicio de referencia (catálogo de productos, Spring Boot 3.5, Java 17, M
 
 | Archivo | Disparador | Hace | Orquestador |
 |---|---|---|---|
-| `pr.yml` | PR a `main` o `release/*` | Análisis: título, ramas, commits, secretos, linters de CI, Sonar, CodeQL, SCA, IaC, imagen | `pipeline-ms-pr` |
-| `dev.yml` | push a `main` (PR `feature/*` completado) | CI + imagen `vX.Y.Z-dev.N` → **dev** + smoke + regresión | `pipeline-ms-dev` |
-| `release.yml` | push a `release/X.Y.Z` (crear la rama o cherry-pick) | CI + `vX.Y.Z-rc.N` (tag) → **qa** + regresión, k6, chaos, DAST → tag `vX.Y.Z` (misma imagen) → **prod** con aprobación | `pipeline-ms-release` (+ `pipeline-prod`) |
-| `rollback.yml` | manual | Vuelve dev, qa o prod a una versión ya desplegada (prod con aprobación) | `pipeline-ms-rollback` |
+| `pr.yml` | PR a `main` o `release/*` | Análisis: título, ramas, commits, secretos, linters de CI, Sonar, CodeQL, SCA, IaC, imagen | `workflow-backend-ms-aks-pr` |
+| `dev.yml` | push a `main` (PR `feature/*` completado) | CI + imagen `vX.Y.Z-dev.N` → **dev** + smoke + regresión | `workflow-backend-ms-aks-dev` |
+| `release.yml` | push a `release/X.Y.Z` (crear la rama o cherry-pick) | CI + `vX.Y.Z-rc.N` (tag) → **qa** + regresión, k6, chaos, DAST → tag `vX.Y.Z` (misma imagen) → **prod** con aprobación | `workflow-backend-ms-aks-release` (+ `workflow-backend-ms-aks-prod`) |
+| `rollback.yml` | manual | Vuelve dev, qa o prod a una versión ya desplegada (prod con aprobación) | `workflow-backend-ms-aks-rollback` |
 
 ```mermaid
 gitGraph

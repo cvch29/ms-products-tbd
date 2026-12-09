@@ -35,7 +35,7 @@ jobs:
       id-token: write
       actions: read
       pull-requests: read # job validation (shared-validation)
-    uses: cvch29/platform-workflows/.github/workflows/pipeline-ms-rollback.yml@main
+    uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-rollback.yml@main
     with:
       environment: ${{ inputs.environment }}
       target-version: ${{ inputs.target-version }}

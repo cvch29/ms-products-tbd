@@ -2,7 +2,7 @@ name: pr
 
 # ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
 # Verificación de código (tests, Sonar, CodeQL/SCA, gitleaks): en cada PR, cada noche sobre la rama por defecto
-# y a demanda (Actions -> pr -> Run workflow) sobre cualquier rama. Toda la lógica vive en platform-workflows/pipeline-ms-pr.yml.
+# y a demanda (Actions -> pr -> Run workflow) sobre cualquier rama. Toda la lógica vive en platform-workflows/workflow-backend-ms-aks-pr.yml.
 on:
   pull_request:
     branches: [main, "release/**"]
@@ -27,7 +27,7 @@ jobs:
       security-events: write
       actions: read
       id-token: write
-    uses: cvch29/platform-workflows/.github/workflows/pipeline-ms-pr.yml@main
+    uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-pr.yml@main
     with:
       stack: java
       branching-strategy: tbd
