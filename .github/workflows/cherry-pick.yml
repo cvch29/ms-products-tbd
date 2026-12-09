@@ -1,0 +1,43 @@
+name: cherry-pick
+
+# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
+# CHERRY-PICK (TBD): al fusionar en main un PR "fix: ..." con el label "cherry-pick" (ramas release/* activas)
+# o "cherry-pick/X.Y.Z" (rama explícita), abre el PR cherry-pick/pr-<N>-<X.Y.Z> -> release/X.Y.Z. Al fusionarse,
+# release.yml genera el rc.N+1. El label también puede ponerse después del merge. Manual: Actions -> cherry-pick.
+on:
+  pull_request:
+    branches: [main]
+    types: [closed, labeled]
+  workflow_dispatch:
+    inputs:
+      pr-number:
+        description: "PR fix ya fusionado en main."
+        type: string
+        required: true
+      target-branch:
+        description: "release/X.Y.Z destino (vacío = según los labels del PR)."
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  cherry-pick:
+    name: Cherry-pick
+    # closed: PR fusionado con label cherry-pick* · labeled: label cherry-pick* agregado a un PR ya fusionado
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged &&
+       ((github.event.action == 'closed' && contains(join(github.event.pull_request.labels.*.name, ' '), 'cherry-pick')) ||
+        (github.event.action == 'labeled' && startsWith(github.event.label.name, 'cherry-pick'))))
+    permissions:
+      contents: read
+    uses: cvch29/platform-workflows/.github/workflows/shared-cherry-pick.yml@main
+    with:
+      pr-number: ${{ github.event.pull_request.number || inputs.pr-number }}
+      target-branch: ${{ inputs.target-branch || '' }}
+      platform-app-id: ${{ vars.PLATFORM_APP_ID }}
+    secrets:
+      PLATFORM_APP_PRIVATE_KEY: ${{ secrets.PLATFORM_APP_PRIVATE_KEY }}

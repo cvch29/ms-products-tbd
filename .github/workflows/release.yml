@@ -1,8 +1,9 @@
 name: release
 
 # ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# ESTABILIZACIÓN (TBD): release/X.Y.Z -> qa (rc + tag) -> gates -> tag final -> prod con aprobación.
-# Fixes: primero en main y cherry-pick a release/X.Y.Z. La rama no se fusiona de vuelta.
+# ESTABILIZACIÓN (TBD): release/X.Y.Z -> qa (rc + tag) -> gates -> aprobación prod -> tag final (pre-release) -> prod -> Release publicado.
+# Fixes: primero en main (PR "fix: ..." con label cherry-pick) y cherry-pick automático a release/X.Y.Z (cherry-pick.yml).
+# La rama no se fusiona de vuelta.
 on:
   push:
     branches: ["release/**"]
