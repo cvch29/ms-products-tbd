@@ -1,14 +1,11 @@
 name: pr
 
-# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# Verificación de código (tests, Sonar, CodeQL/SCA, gitleaks): en cada PR, cada noche sobre la rama por defecto
-# y a demanda (Actions -> pr -> Run workflow) sobre cualquier rama. Toda la lógica vive en platform-workflows/workflow-backend-ms-aks-pr.yml.
 on:
   pull_request:
     branches: [main, "release/**"]
     types: [opened, synchronize, reopened, edited, ready_for_review]
   schedule:
-    - cron: "0 5 * * *" # nocturno 05:00 UTC, escalonado por repo
+    - cron: "0 5 * * *"
   workflow_dispatch:
 
 permissions:

@@ -5,7 +5,11 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 
 ## [Unreleased]
 
+### Added
+- Pruebas E2E con mocks (`e2e/e2e.yaml`): Schemathesis prueba el contrato contra el servicio en cada PR.
+
 ### Changed
+- Contrato alineado con las validaciones del código: `name` no vacío, límites de `price`, y 400/409 documentados en `PUT /api/v1/products/{id}`.
 - Imagen base fijada por digest (`FROM ...:nonroot@sha256:...`): cada actualización llega como PR de Renovate y los parches de flota son trazables.
 
 ## [1.0.0] - 2026-12-06

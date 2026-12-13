@@ -1,7 +1,5 @@
 name: rollback
 
-# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# ROLLBACK GitOps: solo a versiones ya desplegadas en el ambiente; prod con aprobación.
 on:
   workflow_dispatch:
     inputs:
@@ -34,7 +32,7 @@ jobs:
       contents: read
       id-token: write
       actions: read
-      pull-requests: read # job validation (shared-validation)
+      pull-requests: read
     uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-rollback.yml@main
     with:
       environment: ${{ inputs.environment }}

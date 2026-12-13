@@ -10,10 +10,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Service;
 
-/**
- * Repositorio en memoria (thread-safe). Suficiente para el servicio de referencia;
- * en un servicio real se reemplaza por persistencia (JPA, Cosmos, etc.).
- */
 @Service
 public class ProductService {
 

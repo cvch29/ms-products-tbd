@@ -1,0 +1,4 @@
+fuzz:
+  max-examples: 25
+  accepted-statuses: [409]
+  exclude-checks: [ignored_auth, positive_data_acceptance]

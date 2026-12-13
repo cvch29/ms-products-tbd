@@ -1,7 +1,5 @@
 name: dev
 
-# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# DESARROLLO: al completar un PR feature/* -> main. Sin despliegue si solo cambió CI o documentación.
 on:
   push:
     branches: [main]

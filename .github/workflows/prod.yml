@@ -1,10 +1,6 @@
 name: prod
-run-name: prod ${{ inputs.release-tag || github.ref_name }} # fleet-approve identifica la versión por este título
+run-name: prod ${{ inputs.release-tag || github.ref_name }}
 
-# ms-products-tbd · backend-ms (AKS) · Trunk-Based Development · stack java
-# PRODUCCIÓN (TBD, manual): versión certificada por QA (tag vX.Y.Z creado por el sign-off de release.yml).
-#   Actions -> prod -> Run workflow: "Use workflow from" = tag vX.Y.Z (release-tag vacío) o rama main + release-tag.
-#   Valida: tag y Release (pre-release) creados por la App -> aprobación prod -> prod (mismo artefacto del rc) -> Release publicado.
 on:
   workflow_dispatch:
     inputs:

@@ -1,7 +1,5 @@
-# Dueños del servicio
 *                       @cvch29/team-products
 
-# Pipeline, contenedor y despliegue: revisión obligatoria de DevSecOps
 /.github/               @cvch29/devsecops
 /Dockerfile             @cvch29/devsecops @cvch29/team-products
 /helm/                  @cvch29/devsecops @cvch29/team-products

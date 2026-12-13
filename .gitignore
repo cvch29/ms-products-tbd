@@ -6,3 +6,4 @@ target/
 rendered/
 platform-charts/
 .env*
+.e2e/

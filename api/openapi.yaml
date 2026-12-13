@@ -67,7 +67,9 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Product" }
+        "400": { $ref: "#/components/responses/Problem" }
         "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
     delete:
       operationId: deleteProduct
       tags: [products]
@@ -92,8 +94,8 @@ components:
       required: [sku, name, price, stock]
       properties:
         sku: { type: string, pattern: "^[A-Z0-9-]{3,20}$" }
-        name: { type: string, maxLength: 120 }
-        price: { type: number, minimum: 0.01 }
+        name: { type: string, minLength: 1, maxLength: 120, pattern: "\\S" }
+        price: { type: number, minimum: 0.01, maximum: 9999999999.99, description: "Hasta 2 decimales." }
         stock: { type: integer, minimum: 0, maximum: 1000000 }
     Product:
       allOf:

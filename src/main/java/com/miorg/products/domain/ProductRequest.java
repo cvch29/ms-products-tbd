@@ -10,7 +10,6 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
-/** Payload de creación/actualización con validación de entrada. */
 public record ProductRequest(
         @NotBlank @Pattern(regexp = "^[A-Z0-9-]{3,20}$", message = "debe tener 3-20 caracteres A-Z, 0-9 o '-'") String sku,
         @NotBlank @Size(max = 120) String name,

@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-/** Errores en formato RFC 9457 (Problem Details) sin filtrar detalles internos. */
 @RestControllerAdvice
 public class ApiExceptionHandler {
 

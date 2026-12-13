@@ -1,3 +1,1 @@
-# Excepciones de vulnerabilidades. Cada entrada requiere: ID, justificación, ticket y fecha de expiración.
-# Formato:
-# CVE-XXXX-YYYY exp:2027-03-31  # Justificación · TICKET-123 · aprobado por DevSecOps
+

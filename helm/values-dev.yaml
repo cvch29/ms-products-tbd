@@ -1,6 +1,3 @@
-# dev · ms-products-tbd: arranque rápido y canary corto (feedback inmediato).
-# Se combina sobre helm/values.yaml; las listas (rollout.steps) se reemplazan completas, no se mezclan.
-
 resources:
   requests:
     cpu: 100m
@@ -14,19 +11,13 @@ rollout:
     - setWeight: 50
     - pause: { duration: 30s }
 
-# Variables de entorno NO sensibles del ambiente → ConfigMap ms-products-tbd-config. Cambiarlas despliega una revisión nueva (canary).
 config:
   APP_ENV: dev
   SPRING_PROFILES_ACTIVE: dev
   LOGGING_LEVEL_ROOT: DEBUG
 
-# Secretos del Azure Key Vault de dev (platform.keyVault en GitOps). Solo el nombre del secreto, nunca el valor.
-# Agregar uno solo cuando ya exista en el Key Vault: si falta, el pod no arranca.
 secrets: []
-#  - env: DB_PASSWORD
-#    keyVaultSecret: ms-products-tbd-db-password
 
-# Exposición fuera del mesh (gateway de Istio o Ingress NGINX según traffic.provider). host = <nombre>.dev.mi-dominio.internal
 ingress:
   enabled: true
   host: ms-products-tbd.dev.mi-dominio.internal

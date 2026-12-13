@@ -5,7 +5,7 @@ spring:
     timeout-per-shutdown-phase: 20s
   threads:
     virtual:
-      enabled: false # Java 17
+      enabled: false
 
 server:
   port: 8080
@@ -14,7 +14,7 @@ server:
     include-stacktrace: never
     include-message: never
   tomcat:
-    basedir: /tmp/tomcat # readOnlyRootFilesystem: /tmp es un emptyDir
+    basedir: /tmp/tomcat
 
 management:
   endpoints:
@@ -47,4 +47,4 @@ logging:
     root: INFO
   structured:
     format:
-      console: ecs # logs JSON (Boot 3.4+) para Azure Monitor / Loki
+      console: ecs

@@ -1,11 +1,6 @@
-# Values BASE del servicio · SOLO claves del contrato de la plataforma (charts/microservice-base, values.schema.json).
-# Por ambiente: helm/values-<dev|qa|prod>.yaml (recursos, pasos del canary, config, secrets e ingress; obligatorios, los valida helm-validate).
-# Orden en Argo CD (el último gana): values.yaml → values-<env>.yaml → platform-charts/envs/<env>/ms-products-tbd/values.yaml
-# (GitOps: image.tag lo escribe el pipeline; platform.* es de DevSecOps). Sin image.tag aquí.
-
 service:
   name: ms-products-tbd
-  port: 8080 # coincide con EXPOSE del Dockerfile
+  port: 8080
 
 health:
   liveness: /actuator/health/liveness
@@ -13,7 +8,7 @@ health:
   startupTimeoutSeconds: 90
 
 traffic:
-  provider: istio # istio | nginx
+  provider: istio
 
 rollout:
-  strategy: canary # canary | bluegreen
+  strategy: canary

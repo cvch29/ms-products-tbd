@@ -31,7 +31,7 @@ gitGraph
 
 1. En `main`, el CHANGELOG debe tener `## [1.2.0]` como primera versión (moviendo lo de `[Unreleased]`).
 2. `git switch -c release/1.2.0 && git push -u origin release/1.2.0`. `release.yml` despliega `rc.1` en qa, corre los gates y, si pasan, espera la **aprobación de QA** (environment `release`); al aprobar crea `v1.2.0` (Release en pre-release).
-3. ¿Un bug en qa antes del sign-off? Arréglalo **en main** (PR normal) y llévalo con PR `cherry-pick/...` → `release/1.2.0`: se genera `rc.2` y el ciclo se repite (el sign-off pendiente del rc anterior ya no se puede aprobar: solo se certifica el último rc). Después del sign-off, el arreglo sale como `1.2.1`.
+3. ¿Un bug en qa antes del sign-off? Arréglalo **en main** (PR normal) y llévalo con PR `hotfix/...` → `release/1.2.0`: se genera `rc.2` y el ciclo se repite (el sign-off pendiente del rc anterior ya no se puede aprobar: solo se certifica el último rc). Después del sign-off, el arreglo sale como `1.2.1`.
 4. Actions → **prod** → Run workflow → "Use workflow from: Tags → `v1.2.0`" (o `main` con `release-tag: v1.2.0`) → aprobación del environment `prod` → canary → smoke → Release Latest.
 5. Tras liberar, la rama `release/1.2.0` se puede borrar; **no se fusiona de vuelta a main**.
 6. Rollback: Actions → rollback → ambiente (+ versión opcional) + motivo.
@@ -46,7 +46,7 @@ gitGraph
 **Riesgos y cómo quedan cubiertos**
 | Riesgo | Mitigación implementada |
 |---|---|
-| Ramas de release que viven semanas y divergen de main | Solo admiten PRs `cherry-pick/*` o `fix/*` con título `fix:` (`pr-governance`); recomendación: < 1 semana |
+| Ramas de release que viven semanas y divergen de main | Solo admiten PRs `hotfix/*` o `fix/*` con título `fix:` (`pr-governance`); recomendación: < 1 semana |
 | Fix aplicado solo en release y perdido en main | Regla "fix primero en main, luego cherry-pick"; la rama nunca se fusiona de vuelta |
 | Rama `release/1.2.0` con CHANGELOG en otra versión | `version-resolve` exige que el nombre de la rama coincida con el CHANGELOG |
 | Sign-off de QA pendiente durante días | El run espera hasta 30 días; un nuevo rc lo reemplaza. Recomendación: SLA de aprobación de QA |
@@ -56,6 +56,17 @@ gitGraph
 - Ramas `feature/*` de menos de 2 días y feature flags para lo incompleto: es lo que hace sostenible desplegar `main` en cada merge.
 - Cuando el equipo tenga métricas DORA estables, evaluar liberar directamente desde `main` (sin ramas de release) y usar la rama solo para hotfixes.
 - El rc se recompila en la rama de release aunque su commit sea igual al de `main`. Si quieres evitarlo, el siguiente paso es reusar la imagen `-dev.N` del mismo commit (promoción por digest) cuando no hubo cherry-picks.
+
+## Pruebas E2E con mocks
+
+`e2e/e2e.yaml` activa el nivel mínimo de `testing-automation/e2e-mocks`: en cada PR se levanta el jar y Schemathesis prueba `api/openapi.yaml` contra él, sin pruebas escritas a mano. Falla si el servicio responde 5xx, un código no documentado o una respuesta fuera de esquema.
+
+- 409 (SKU repetido) es regla de negocio y se acepta como respuesta válida.
+- `positive_data_acceptance` está desactivado: con precios de dos decimales la herramienta genera valores como `0.9400000000000001`, que el servicio rechaza con razón (`@Digits(fraction = 2)`).
+
+```bash
+node ../platform-actions/testing-automation/e2e-mocks/dist/index.mjs --stack java
+```
 
 ## Local
 
