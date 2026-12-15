@@ -11,6 +11,12 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 ### Changed
 - Contrato alineado con las validaciones del código: `name` no vacío, límites de `price`, y 400/409 documentados en `PUT /api/v1/products/{id}`.
 - Imagen base fijada por digest (`FROM ...:nonroot@sha256:...`): cada actualización llega como PR de Renovate y los parches de flota son trazables.
+## [1.1.0] - 2026-12-06
+
+### Added
+- API REST `/api/v1/products` (listar, obtener, crear, actualizar, eliminar) con validación y Problem Details.
+- Actuator: probes de liveness/readiness y métricas Prometheus.
+- OpenAPI en `/v3/api-docs` (usado por DAST).
 
 ## [1.0.0] - 2026-12-06
 
