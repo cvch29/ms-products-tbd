@@ -1,10 +1,9 @@
-*                       @cvch29/team-products
-
-/.github/               @cvch29/devsecops
-/Dockerfile             @cvch29/devsecops @cvch29/team-products
-/helm/                  @cvch29/devsecops @cvch29/team-products
-/renovate.json          @cvch29/devsecops
-/.trivyignore           @cvch29/devsecops
-/.zap/                  @cvch29/devsecops
-/.gitleaks.toml     @cvch29/devsecops
-/.gitleaksignore    @cvch29/devsecops
+# Generado por platform-selfservice (tribu canales · squad checkout). Cambios vía PR con aprobación de plataforma.
+*                   @cvch29/canales-dev-lt
+/.github/           @cvch29/devsecops-glb
+/renovate.json      @cvch29/devsecops-glb
+/.trivyignore       @cvch29/devsecops-glb
+/.gitleaks.toml     @cvch29/devsecops-glb
+/.gitleaksignore    @cvch29/devsecops-glb
+/Dockerfile         @cvch29/devsecops-glb @cvch29/canales-dev-lt
+/helm/              @cvch29/devsecops-glb @cvch29/canales-dev-lt
