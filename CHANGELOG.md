@@ -10,6 +10,8 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 ### Added
 - Pruebas E2E con mocks (`e2e/e2e.yaml`): Schemathesis prueba el contrato contra el servicio en cada PR.
 
+### Fixed
+- Pruebas E2E con mocks (`e2e/e2e.yaml`): Schemathesis prueba el contrato contra el servicio en cada PR.
 
 ## [1.2.2] - 2026-12-15
 

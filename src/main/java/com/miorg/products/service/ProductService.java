@@ -16,8 +16,8 @@ public class ProductService {
     private final Map<UUID, Product> store = new ConcurrentHashMap<>();
 
     public ProductService() {
-        create(new ProductRequest("SKU-001", "Teclado mecánico", new BigDecimal("199.90"), 25));
-        create(new ProductRequest("SKU-002", "Mouse inalámbrico", new BigDecimal("79.50"), 100));
+        create(new ProductRequest("SKU-001", "Teclado mecánico.", new BigDecimal("199.90"), 25));
+        create(new ProductRequest("SKU-002", "Mouse inalámbrico.", new BigDecimal("79.50"), 100));
     }
 
     public List<Product> findAll() {
