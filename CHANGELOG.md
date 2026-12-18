@@ -5,6 +5,12 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-15
+
+### Added
+- Pruebas E2E con mocks (`e2e/e2e.yaml`): Schemathesis prueba el contrato contra el servicio en cada PR.
+
+
 ## [1.2.0] - 2026-12-15
 
 ### Added
