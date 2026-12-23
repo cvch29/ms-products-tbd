@@ -24,7 +24,7 @@ jobs:
     uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-dev.yml@main
     with:
       stack: java
-      branching-strategy: tbd
+      build-task: "clean verify"
       namespace: products
       test-suite: ms-products
       openapi-path: api/openapi.yaml

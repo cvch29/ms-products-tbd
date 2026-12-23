@@ -29,6 +29,7 @@ jobs:
     uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-prod.yml@main
     with:
       stack: java
+      build-task: "clean verify"
       release-tag: ${{ inputs.release-tag }}
       namespace: products
       test-suite: ms-products
