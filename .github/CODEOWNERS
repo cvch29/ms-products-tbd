@@ -2,7 +2,6 @@
 *                   @cvch29/canales-dev-lt
 /.github/           @cvch29/devsecops-glb
 /renovate.json      @cvch29/devsecops-glb
-/.trivyignore       @cvch29/devsecops-glb
 /.gitleaks.toml     @cvch29/devsecops-glb
 /.gitleaksignore    @cvch29/devsecops-glb
 /Dockerfile         @cvch29/devsecops-glb @cvch29/canales-dev-lt
