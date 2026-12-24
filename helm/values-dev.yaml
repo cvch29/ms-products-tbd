@@ -16,7 +16,9 @@ config:
   SPRING_PROFILES_ACTIVE: dev
   LOGGING_LEVEL_ROOT: DEBUG
 
-secrets: []
+secrets:
+  - env: PRODUCTS_TEST_SECRET
+    keyVaultSecret: products-test-secret
 
 ingress:
   enabled: true
