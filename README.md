@@ -1,6 +1,6 @@
 # ms-products-tbd
 
-Microservicio de referencia (catálogo de productos, Spring Boot 3.5, Java 17, Maven) con **Trunk-Based Development + ramas de release**. La variante GitFlow es `ms-products-gitflow`.
+Microservicio de referencia (catálogo de productos, Spring Boot 4.2, Java 17 (runtime Java 21), Maven) con **Trunk-Based Development + ramas de release**. La variante GitFlow es `ms-products-gitflow`.
 
 ## Workflows
 
