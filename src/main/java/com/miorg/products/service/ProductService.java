@@ -1,5 +1,6 @@
 package com.miorg.products.service;
 
+import com.miorg.commons.Skus;
 import com.miorg.products.domain.Product;
 import com.miorg.products.domain.ProductRequest;
 import java.math.BigDecimal;
@@ -33,7 +34,7 @@ public class ProductService {
     }
 
     public synchronized Product create(ProductRequest request) {
-        ensureSkuIsFree(request.sku(), null);
+        ensureSkuIsFree(Skus.normalize(request.sku()), null);
         Product product = Product.from(request);
         store.put(product.id(), product);
         return product;
@@ -41,7 +42,7 @@ public class ProductService {
 
     public synchronized Product update(UUID id, ProductRequest request) {
         Product current = findById(id);
-        ensureSkuIsFree(request.sku(), id);
+        ensureSkuIsFree(Skus.normalize(request.sku()), id);
         Product updated = current.withData(request);
         store.put(id, updated);
         return updated;

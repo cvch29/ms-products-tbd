@@ -5,6 +5,12 @@ El pipeline toma la versión del **primer encabezado versionado** de este archiv
 
 ## [Unreleased]
 
+### Added
+- `slug` en la respuesta de producto, generado con `Slugs.slugify` de `lib-commons` 0.2.0.
+
+### Changed
+- El SKU se normaliza con `Skus.normalize` de `lib-commons` antes de guardarlo y de validar duplicados.
+
 ## [1.2.4] - 2026-12-15
 
 ### Added

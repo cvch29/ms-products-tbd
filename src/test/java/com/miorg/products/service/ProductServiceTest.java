@@ -59,6 +59,19 @@ class ProductServiceTest {
     }
 
     @Test
+    void normalizesSkuAndBuildsSlugWithLibCommons() {
+        Product created = service.create(request("SKU--500", "Teclado Ñandú Pro"));
+        assertThat(created.sku()).isEqualTo("SKU-500");
+        assertThat(created.slug()).isEqualTo("teclado-nandu-pro");
+    }
+
+    @Test
+    void rejectsDuplicateSkuAfterNormalization() {
+        assertThatThrownBy(() -> service.create(request("SKU--001", "Otro")))
+                .isInstanceOf(DuplicateSkuException.class);
+    }
+
+    @Test
     void deleteUnknownFails() {
         UUID id = UUID.randomUUID();
         assertThatThrownBy(() -> service.delete(id)).isInstanceOf(ProductNotFoundException.class);

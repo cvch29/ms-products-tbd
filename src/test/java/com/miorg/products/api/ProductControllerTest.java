@@ -43,7 +43,8 @@ class ProductControllerTest {
                 .andReturn().getResponse().getContentAsString();
         String id = JsonPath.read(body, "$.id");
 
-        mvc.perform(get(BASE + "/" + id)).andExpect(status().isOk()).andExpect(jsonPath("$.sku").value("SKU-IT-1"));
+        mvc.perform(get(BASE + "/" + id)).andExpect(status().isOk()).andExpect(jsonPath("$.sku").value("SKU-IT-1"))
+                .andExpect(jsonPath("$.slug").value("audifonos"));
 
         mvc.perform(put(BASE + "/" + id).contentType(MediaType.APPLICATION_JSON)
                         .content("{\"sku\":\"SKU-IT-1\",\"name\":\"Audífonos BT\",\"price\":69.90,\"stock\":2}"))

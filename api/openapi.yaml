@@ -103,6 +103,7 @@ components:
         - type: object
           properties:
             id: { type: string, format: uuid }
+            slug: { type: string, description: "Nombre en formato slug (lib-commons Slugs.slugify)." }
             updatedAt: { type: string, format: date-time }
 security:
   - bearer: []
