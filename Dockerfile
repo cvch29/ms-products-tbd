@@ -3,12 +3,9 @@ FROM gcr.io/distroless/java21-debian13:nonroot@sha256:249e69f52732caa6fe4d316fba
 
 WORKDIR /app
 
-COPY --chown=65532:65532 target/extracted/dependencies/ ./
-COPY --chown=65532:65532 target/extracted/spring-boot-loader/ ./
-COPY --chown=65532:65532 target/extracted/snapshot-dependencies/ ./
-COPY --chown=65532:65532 target/extracted/application/ ./
+COPY --chown=65532:65532 target/extracted/app.jar ./
 
 USER 65532:65532
 EXPOSE 8080
 ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError -Djava.io.tmpdir=/tmp"
-ENTRYPOINT ["java", "org.springframework.boot.loader.launch.JarLauncher"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
