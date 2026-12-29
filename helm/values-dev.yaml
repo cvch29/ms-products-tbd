@@ -8,8 +8,12 @@ resources:
 
 rollout:
   steps:
+    - setWeight: 25
+    - pause: { duration: 1m }
     - setWeight: 50
-    - pause: { duration: 30s }
+    - pause: { duration: 1m }
+    - setWeight: 75
+    - pause: { duration: 1m }
 
 config:
   APP_ENV: dev
