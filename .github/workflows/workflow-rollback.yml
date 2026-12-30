@@ -39,5 +39,5 @@ jobs:
       target-version: ${{ inputs.target-version }}
       reason: ${{ inputs.reason }}
       namespace: products
-      test-suite: ms-products
+      test-suite: ms-products,ms-products-tbd
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

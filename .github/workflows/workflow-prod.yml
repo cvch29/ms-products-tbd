@@ -31,7 +31,7 @@ jobs:
       build-task: "clean verify"
       release-tag: ${{ inputs.release-tag }}
       namespace: products
-      test-suite: ms-products
+      test-suite: ms-products,ms-products-tbd
       openapi-path: api/openapi.yaml
       api-path: products
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

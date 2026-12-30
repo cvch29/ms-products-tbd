@@ -1,13 +1,15 @@
 openapi: 3.0.3
 info:
   title: Products API
-  version: 1.0.0
-  description: Catálogo de productos (servicio de referencia Java).
+  version: 1.3.0
+  description: Catálogo de productos (servicio de referencia Java) con búsqueda, stock y resumen del catálogo.
   contact:
     name: team-products
     email: team-products@mi-dominio.com
 tags:
   - name: products
+  - name: stock
+  - name: catalog
 paths:
   /api/v1/products:
     get:
@@ -24,7 +26,7 @@ paths:
     post:
       operationId: createProduct
       tags: [products]
-      description: Crea un producto.
+      description: Crea un producto. Sin `category` queda en `general`.
       requestBody:
         required: true
         content:
@@ -38,13 +40,71 @@ paths:
               schema: { $ref: "#/components/schemas/Product" }
         "400": { $ref: "#/components/responses/Problem" }
         "409": { $ref: "#/components/responses/Problem" }
+  /api/v1/products/search:
+    get:
+      operationId: searchProducts
+      tags: [catalog]
+      description: Busca productos con filtros, paginación y orden.
+      parameters:
+        - { name: q, in: query, description: "Texto en nombre o SKU (sin distinguir mayúsculas).", schema: { type: string, maxLength: 100 } }
+        - { name: category, in: query, description: "Categoría (se normaliza como slug).", schema: { type: string, maxLength: 40 } }
+        - { name: minPrice, in: query, schema: { type: number, minimum: 0 } }
+        - { name: maxPrice, in: query, schema: { type: number, minimum: 0 } }
+        - { name: inStock, in: query, description: "true = stock > 0 · false = stock 0.", schema: { type: boolean } }
+        - { name: page, in: query, schema: { type: integer, minimum: 0, maximum: 10000, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+        - { name: sort, in: query, description: "<campo>[,asc|desc] con campo sku | name | price | stock | updatedAt.", schema: { type: string, maxLength: 20, default: sku } }
+      responses:
+        "200":
+          description: Página de productos
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProductPage" }
+        "400": { $ref: "#/components/responses/Problem" }
+  /api/v1/products/low-stock:
+    get:
+      operationId: listLowStock
+      tags: [stock]
+      description: Productos con stock menor o igual al umbral (`products.low-stock-threshold`, 5 por defecto), del menor al mayor stock.
+      responses:
+        "200":
+          description: Productos con stock bajo
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Product" } }
+  /api/v1/products/summary:
+    get:
+      operationId: catalogSummary
+      tags: [catalog]
+      description: Resumen del catálogo (en caché hasta el siguiente cambio o 60 s).
+      responses:
+        "200":
+          description: Resumen
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CatalogSummary" }
+  /api/v1/products/sku/{sku}:
+    parameters:
+      - { name: sku, in: path, required: true, description: "SKU; se normaliza (mayúsculas, separadores como '-').", schema: { type: string, maxLength: 40 } }
+    get:
+      operationId: getProductBySku
+      tags: [products]
+      description: Obtiene un producto por SKU.
+      responses:
+        "200":
+          description: Producto
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
   /api/v1/products/{id}:
     parameters:
       - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
     get:
       operationId: getProduct
       tags: [products]
-      description: Obtiene un producto.
+      description: Obtiene un producto (en caché hasta su siguiente cambio o 60 s).
       responses:
         "200":
           description: Producto
@@ -55,12 +115,30 @@ paths:
     put:
       operationId: updateProduct
       tags: [products]
-      description: Actualiza un producto.
+      description: Reemplaza un producto. Sin `category` queda en `general`.
       requestBody:
         required: true
         content:
           application/json:
             schema: { $ref: "#/components/schemas/ProductRequest" }
+      responses:
+        "200":
+          description: Actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
+    patch:
+      operationId: patchProduct
+      tags: [products]
+      description: Modifica solo los campos enviados (al menos uno).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProductPatch" }
       responses:
         "200":
           description: Actualizado
@@ -77,33 +155,96 @@ paths:
       responses:
         "204": { description: Eliminado }
         "404": { $ref: "#/components/responses/Problem" }
+  /api/v1/products/{id}/stock-movements:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      operationId: moveStock
+      tags: [stock]
+      description: Suma (delta > 0) o descuenta (delta < 0) unidades. 409 si el stock quedaría negativo.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/StockMovement" }
+      responses:
+        "200":
+          description: Stock actualizado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Product" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409": { $ref: "#/components/responses/Problem" }
 components:
   securitySchemes:
     bearer: { type: http, scheme: bearer, bearerFormat: JWT }
   responses:
     Problem:
-      description: Error (RFC 9457)
+      description: Error (RFC 9457). Los 400 de validación traen `errors` por campo.
       content:
         application/problem+json:
           schema:
             type: object
-            properties: { title: { type: string }, status: { type: integer }, detail: { type: string } }
+            properties:
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              errors: { type: object, additionalProperties: { type: string } }
   schemas:
     ProductRequest:
       type: object
       required: [sku, name, price, stock]
       properties:
-        sku: { type: string, pattern: "^[A-Z0-9-]{3,20}$" }
+        sku: { type: string, pattern: "^[A-Z0-9-]{3,15}$" }
         name: { type: string, minLength: 1, maxLength: 120, pattern: "\\S" }
         price: { type: number, minimum: 0.01, maximum: 9999999999.99, description: "Hasta 2 decimales." }
         stock: { type: integer, minimum: 0, maximum: 1000000 }
+        category: { type: string, maxLength: 40, description: "Se normaliza como slug; vacío o sin letras = general." }
+    ProductPatch:
+      type: object
+      minProperties: 1
+      properties:
+        name: { type: string, minLength: 1, maxLength: 120, pattern: "\\S" }
+        price: { type: number, minimum: 0.01, maximum: 9999999999.99, description: "Hasta 2 decimales." }
+        stock: { type: integer, minimum: 0, maximum: 1000000 }
+        category: { type: string, maxLength: 40 }
+    StockMovement:
+      type: object
+      required: [delta]
+      properties:
+        delta: { type: integer, minimum: -1000000, maximum: 1000000, description: "Distinto de 0." }
+        reason: { type: string, maxLength: 120 }
     Product:
-      allOf:
-        - $ref: "#/components/schemas/ProductRequest"
-        - type: object
-          properties:
-            id: { type: string, format: uuid }
-            slug: { type: string, description: "Nombre en formato slug (lib-commons Slugs.slugify)." }
-            updatedAt: { type: string, format: date-time }
+      type: object
+      required: [id, sku, name, slug, category, price, stock, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        sku: { type: string }
+        name: { type: string }
+        slug: { type: string, description: "Nombre en formato slug (lib-commons Slugs.slugify)." }
+        category: { type: string }
+        price: { type: number }
+        stock: { type: integer }
+        updatedAt: { type: string, format: date-time }
+    ProductPage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      properties:
+        items: { type: array, items: { $ref: "#/components/schemas/Product" } }
+        page: { type: integer }
+        size: { type: integer }
+        totalItems: { type: integer, format: int64 }
+        totalPages: { type: integer }
+    CatalogSummary:
+      type: object
+      required: [totalProducts, totalUnits, inventoryValue, lowStockThreshold, lowStockProducts, productsByCategory]
+      properties:
+        totalProducts: { type: integer, format: int64 }
+        totalUnits: { type: integer, format: int64 }
+        inventoryValue: { type: number, description: "Suma de precio × stock, 2 decimales." }
+        lowStockThreshold: { type: integer }
+        lowStockProducts: { type: integer, format: int64 }
+        productsByCategory: { type: object, additionalProperties: { type: integer, format: int64 } }
 security:
   - bearer: []

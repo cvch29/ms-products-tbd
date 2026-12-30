@@ -57,6 +57,33 @@ gitGraph
 - Cuando el equipo tenga métricas DORA estables, evaluar liberar directamente desde `main` (sin ramas de release) y usar la rama solo para hotfixes.
 - El rc se recompila en la rama de release aunque su commit sea igual al de `main`. Si quieres evitarlo, el siguiente paso es reusar la imagen `-dev.N` del mismo commit (promoción por digest) cuando no hubo cherry-picks.
 
+## API
+
+Contrato en `api/openapi.yaml` (el servicio publica el suyo en `/v3/api-docs`).
+
+| Método y ruta | Hace |
+|---|---|
+| `GET /api/v1/products` | Lista todo, ordenado por SKU |
+| `GET /api/v1/products/search` | Filtros `q`, `category`, `minPrice`, `maxPrice`, `inStock`; `page`, `size` (1-100) y `sort` (`sku`, `name`, `price`, `stock` o `updatedAt`, con `,asc` o `,desc`) |
+| `GET /api/v1/products/sku/{sku}` | Busca por SKU normalizado (`sku 002` = `SKU-002`) |
+| `GET /api/v1/products/low-stock` | Stock menor o igual a `products.low-stock-threshold` (5) |
+| `GET /api/v1/products/summary` | Total de productos y unidades, valor del inventario, stock bajo y productos por categoría |
+| `GET`, `PUT`, `PATCH`, `DELETE /api/v1/products/{id}` | CRUD; `PATCH` modifica solo los campos enviados |
+| `POST /api/v1/products/{id}/stock-movements` | `{ "delta": 5 }` suma y `{ "delta": -2 }` descuenta; 409 si el stock quedaría negativo |
+
+Errores en Problem Details (RFC 9457): 400 con `errors` por campo, 404 si no existe, y 409 por SKU repetido, stock insuficiente o modificación concurrente (`@Version`).
+
+**Datos.** Usa Spring Data JPA sobre H2 en memoria, y Flyway crea el esquema y los 3 productos semilla. Cada pod tiene su propia base y la pierde al reiniciarse: es un servicio de referencia. Para persistir de verdad, cambia el datasource y el driver; las migraciones se mantienen.
+
+**Caché.** Caffeine guarda el producto por id y el resumen, se invalida en cada cambio y expira a los 60 s.
+
+**Métricas.** Además de las de Spring, publica `products_stock_movements_total{type}` y `cache_*`.
+
+## Pruebas
+
+- `mvn verify`: unitarias de servicio (`@DataJpaTest` con Flyway), API con MockMvc, handler de errores y reglas de arquitectura (ArchUnit). JaCoCo exige 90 % de líneas y 85 % de ramas.
+- Karate (platform-testing-automation): el pipeline pasa `test-suite: ms-products,ms-products-tbd`. `ms-products` es la suite común con gitflow (CRUD y validaciones) y `ms-products-tbd` cubre búsqueda, SKU, PATCH, stock y resumen. Los `@smoke` son de solo lectura y también corren en prod.
+
 ## Pruebas E2E con mocks
 
 `e2e/e2e.yaml` activa el nivel mínimo de `testing-automation/e2e-mocks`: en cada PR se levanta el jar y Schemathesis prueba `api/openapi.yaml` contra él, sin pruebas escritas a mano. Falla si el servicio responde 5xx, un código no documentado o una respuesta fuera de esquema.

@@ -25,7 +25,7 @@ jobs:
     with:
       build-task: "clean verify"
       namespace: products
-      test-suite: ms-products
+      test-suite: ms-products,ms-products-tbd
       openapi-path: api/openapi.yaml
       api-path: products
       k6-script: performance/ms-products/load-test.js
