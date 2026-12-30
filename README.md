@@ -83,6 +83,7 @@ Errores en Problem Details (RFC 9457): 400 con `errors` por campo, 404 si no exi
 
 - `mvn verify`: unitarias de servicio (`@DataJpaTest` con Flyway), API con MockMvc, handler de errores y reglas de arquitectura (ArchUnit). JaCoCo exige 90 % de líneas y 85 % de ramas.
 - Karate (platform-testing-automation): el pipeline pasa `test-suite: ms-products,ms-products-tbd`. `ms-products` es la suite común con gitflow (CRUD y validaciones) y `ms-products-tbd` cubre búsqueda, SKU, PATCH, stock y resumen. Los `@smoke` son de solo lectura y también corren en prod.
+- Colección de Postman (`collections/smoke.postman_collection.json`): después del smoke de Karate, el deploy la corre con Newman en dev, qa y prod. Solo usa GET, porque en prod no se permite otro método. La URL llega en `{{baseUrl}}`; no agregues archivos de environment.
 
 ## Pruebas E2E con mocks
 
