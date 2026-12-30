@@ -6,6 +6,10 @@ health:
   liveness: /actuator/health/liveness
   readiness: /actuator/health/readiness
   startupTimeoutSeconds: 90
+  startupProbe:
+    initialDelaySeconds: 15
+    periodSeconds: 3
+    timeoutSeconds: 2
 
 traffic:
   provider: istio
@@ -21,12 +25,8 @@ resources:
 rollout:
   strategy: canary
   steps:
-    - setWeight: 10
-    - pause: { duration: 5m }
-    - setWeight: 30
-    - pause: { duration: 5m }
-    - setWeight: 60
-    - pause: { duration: 5m }
+    - setWeight: 50
+    - pause: { duration: 30s }
 
 config:
   APP_ENV: prod
