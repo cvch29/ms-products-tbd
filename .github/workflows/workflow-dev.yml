@@ -26,6 +26,6 @@ jobs:
       build-task: "clean verify"
       namespace: products
       test-suite: ms-products,ms-products-tbd
-      openapi-path: api/openapi.yaml
+      openapi-path: api/openapi.yml
       api-path: products
     secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)

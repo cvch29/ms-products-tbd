@@ -59,7 +59,7 @@ gitGraph
 
 ## API
 
-Contrato en `api/openapi.yaml` (el servicio publica el suyo en `/v3/api-docs`).
+Contrato en `api/openapi.yml` (el servicio publica el suyo en `/v3/api-docs`).
 
 | Método y ruta | Hace |
 |---|---|
@@ -87,9 +87,8 @@ Errores en Problem Details (RFC 9457): 400 con `errors` por campo, 404 si no exi
 
 ## Pruebas E2E con mocks
 
-`e2e/e2e.yaml` activa el nivel mínimo de `testing-automation/e2e-mocks`: en cada PR se levanta el jar y Schemathesis prueba `api/openapi.yaml` contra él, sin pruebas escritas a mano. Falla si el servicio responde 5xx, un código no documentado o una respuesta fuera de esquema.
+`e2e/e2e.yml` activa el nivel mínimo de `testing-automation/e2e-mocks`: en cada PR se levanta el jar y Schemathesis prueba `api/openapi.yml` contra él, sin pruebas escritas a mano. Falla si el servicio responde 5xx, un código no documentado o una respuesta fuera de esquema.
 
-- 409 (SKU repetido) es regla de negocio y se acepta como respuesta válida.
 - `positive_data_acceptance` está desactivado: con precios de dos decimales la herramienta genera valores como `0.9400000000000001`, que el servicio rechaza con razón (`@Digits(fraction = 2)`).
 
 ```bash
