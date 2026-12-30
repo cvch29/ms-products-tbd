@@ -1,3 +1,15 @@
+service:
+  name: ms-products-tbd
+  port: 8080
+
+health:
+  liveness: /actuator/health/liveness
+  readiness: /actuator/health/readiness
+  startupTimeoutSeconds: 90
+
+traffic:
+  provider: istio
+
 resources:
   requests:
     cpu: 100m
@@ -7,6 +19,7 @@ resources:
     memory: 768Mi
 
 rollout:
+  strategy: canary
   steps:
     - setWeight: 25
     - pause: { duration: 1m }
