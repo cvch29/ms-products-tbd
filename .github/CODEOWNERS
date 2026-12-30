@@ -1,8 +1,8 @@
-# Generado por platform-selfservice (unidad canales-digitales · equipo squad-test). Cambios vía PR con aprobación de plataforma.
-*                   @cvch29/canales-digitales-dev-lt
+# Generado por platform-selfservice (vertical tribu-canales-digitales · squad cash). Cambios vía PR con aprobación de plataforma.
+*                   @cvch29/tribu-canales-digitales-dev-lt
 /.github/           @cvch29/devsecops-glb
 /renovate.json      @cvch29/devsecops-glb
 /.gitleaks.toml     @cvch29/devsecops-glb
 /.gitleaksignore    @cvch29/devsecops-glb
-/Dockerfile         @cvch29/devsecops-glb @cvch29/canales-digitales-dev-lt
-/helm/              @cvch29/devsecops-glb @cvch29/canales-digitales-dev-lt
+/Dockerfile         @cvch29/devsecops-glb @cvch29/tribu-canales-digitales-dev-lt
+/helm/              @cvch29/devsecops-glb @cvch29/tribu-canales-digitales-dev-lt
