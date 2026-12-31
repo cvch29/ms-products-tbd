@@ -31,4 +31,4 @@ jobs:
       k6-script: performance/ms-products/load-test.js
       qa-base-url: ${{ vars.QA_BASE_URL }}
       chaos-probe-path: /api/v1/products
-    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)
+    secrets: inherit

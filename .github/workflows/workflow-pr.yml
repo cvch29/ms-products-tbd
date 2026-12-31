@@ -27,4 +27,4 @@ jobs:
     with:
       build-task: "clean verify"
       openapi-path: api/openapi.yml
-    secrets: inherit # zizmor: ignore[secrets-inherit] config central en shared-validation (decisión de plataforma)
+    secrets: inherit
