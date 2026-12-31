@@ -1,5 +1,4 @@
 service:
-  name: ms-products-tbd
   port: 8080
 
 health:
