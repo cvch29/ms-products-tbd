@@ -28,6 +28,7 @@ jobs:
       id-token: write
     uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-prod.yml@main
     with:
+      service-name: ms-products-tbd
       build-task: "clean verify"
       release-tag: ${{ inputs.release-tag }}
       namespace: products

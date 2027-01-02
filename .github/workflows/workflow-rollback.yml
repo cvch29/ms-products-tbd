@@ -35,6 +35,7 @@ jobs:
       pull-requests: read
     uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-rollback.yml@main
     with:
+      service-name: ms-products-tbd
       environment: ${{ inputs.environment }}
       target-version: ${{ inputs.target-version }}
       reason: ${{ inputs.reason }}

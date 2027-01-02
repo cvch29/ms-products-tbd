@@ -23,6 +23,7 @@ jobs:
       id-token: write
     uses: cvch29/platform-workflows/.github/workflows/workflow-backend-ms-aks-qa.yml@main
     with:
+      service-name: ms-products-tbd
       build-task: "clean verify"
       namespace: products
       test-suite: ms-products,ms-products-tbd
